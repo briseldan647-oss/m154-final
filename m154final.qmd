@@ -547,3 +547,7 @@ nb_accuracy
 
 
 # To conclude our project results we looked at the relationship between household income, poverty rates, and educational attainment across 3,143 counties. The four methods we used were GLM, LASSO, Dirichlet regression, and Naive Bayes classification to show that there is an association with the different educational attainment one may receive. Those with a higher median income tend to have a higher number of adults with a bachelor's degree or higher. Also, those counties with higher poverty rates tend to have a greater proportion of adults with less than a high school education. Specifically using the Dirichlet regression, it was helpful looking at these relationships as they were modeled together as proportions adding to 100%. Both the GLM and LASSO models had similar performances with the test RMSE of around 7.114 and 7.11 showing that regularization did not do much to improve. As for the Naive Bayes model, it had a 71.38% test accuracy when counties were put into above median and at or below median bachelor's received. This shows that income and poverty vary by county. Overall, both household income and poverty rates are associated with educational attainment across different counties. Again, these are associations, not causal relationships something that future research can look more into, more predictors. 
+
+WEBSITE:
+https://github.com/briseldan647-oss/m154-final.git
+
