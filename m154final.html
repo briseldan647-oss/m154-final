@@ -20,6 +20,40 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -62,7 +96,1008 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>library(tidyverse)</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: package 'ggplot2' was built under R version 4.5.2</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: package 'dplyr' was built under R version 4.5.2</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.1.5
+✔ forcats   1.0.0     ✔ stringr   1.5.2
+✔ ggplot2   4.0.1     ✔ tibble    3.3.0
+✔ lubridate 1.9.4     ✔ tidyr     1.3.1
+✔ purrr     1.1.0     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(janitor)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Attaching package: 'janitor'
+
+The following objects are masked from 'package:stats':
+
+    chisq.test, fisher.test</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>education <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"~/Downloads/Education2023.csv"</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>poverty <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"~/Downloads/Poverty2023.csv"</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(education)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 169245      5</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(poverty)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 79961     5</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(education)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "FIPS.Code" "State"     "Area.name" "Attribute" "Value"    </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(poverty)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "FIPS_Code" "Stabr"     "Area_Name" "Attribute" "Value"    </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(education)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  FIPS.Code State     Area.name
+1         0    US United States
+2         0    US United States
+3         0    US United States
+4         0    US United States
+5         0    US United States
+6         0    US United States
+                                                     Attribute      Value
+1                        Less than a high school diploma, 1970 52373312.0
+2                               High school diploma only, 1970 34158051.0
+3                               Some college (1-3 years), 1970 11650730.0
+4                        Four years of college or higher, 1970 11717266.0
+5 Percent of adults with less than a high school diploma, 1970       47.7
+6      Percent of adults with a high school diploma only, 1970       31.1</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(poverty)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  FIPS_Code Stabr     Area_Name       Attribute      Value
+1         0    US United States     POVALL_2023 40763043.0
+2         0    US United States  CI90LBALL_2023 40485829.0
+3         0    US United States  CI90UBALL_2023 41040257.0
+4         0    US United States  PCTPOVALL_2023       12.5
+5         0    US United States CI90LBALLP_2023       12.4
+6         0    US United States CI90UBALLP_2023       12.6</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>education <span class="sc">|&gt;</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">grepl</span>(<span class="st">"high school|college"</span>,</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>Attribute,</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>               <span class="at">ignore.case =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">distinct</span>(Attribute) <span class="sc">|&gt;</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                                                                  Attribute
+1                                     Less than a high school diploma, 1970
+2                                            High school diploma only, 1970
+3                                            Some college (1-3 years), 1970
+4                                     Four years of college or higher, 1970
+5              Percent of adults with less than a high school diploma, 1970
+6                   Percent of adults with a high school diploma only, 1970
+7               Percent of adults completing some college (1-3 years), 1970
+8        Percent of adults completing four years of college or higher, 1970
+9                                     Less than a high school diploma, 1980
+10                                           High school diploma only, 1980
+11                                           Some college (1-3 years), 1980
+12                                    Four years of college or higher, 1980
+13             Percent of adults with less than a high school diploma, 1980
+14                  Percent of adults with a high school diploma only, 1980
+15              Percent of adults completing some college (1-3 years), 1980
+16       Percent of adults completing four years of college or higher, 1980
+17                                     Less than high school graduate, 1990
+18                              High school graduate (or equivalency), 1990
+19                                   Some college or associate degree, 1990
+20                Percent of adults who are not high school graduates, 1990
+21    Percent of adults who are high school graduates (or equivalent), 1990
+22      Percent of adults completing some college or associate degree, 1990
+23                                     Less than high school graduate, 2000
+24                              High school graduate (or equivalency), 2000
+25                                   Some college or associate degree, 2000
+26                Percent of adults who are not high school graduates, 2000
+27    Percent of adults who are high school graduates (or equivalent), 2000
+28      Percent of adults completing some college or associate degree, 2000
+29                                  Less than high school graduate, 2008-12
+30                           High school graduate (or equivalency), 2008-12
+31                                Some college or associate degree, 2008-12
+32             Percent of adults who are not high school graduates, 2008-12
+33 Percent of adults who are high school graduates (or equivalent), 2008-12
+34   Percent of adults completing some college or associate degree, 2008-12
+35                                  Less than high school graduate, 2019-23
+36                           High school graduate (or equivalency), 2019-23
+37                                Some college or associate degree, 2019-23
+38             Percent of adults who are not high school graduates, 2019-23
+39 Percent of adults who are high school graduates (or equivalent), 2019-23
+40   Percent of adults completing some college or associate degree, 2019-23</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>poverty <span class="sc">|&gt;</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">distinct</span>(Attribute) <span class="sc">|&gt;</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Attribute <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"PCTPOVALL_2023"</span>, <span class="st">"MEDHHINC_2023"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       Attribute
+1 PCTPOVALL_2023
+2  MEDHHINC_2023</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>poverty <span class="sc">|&gt;</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Attribute <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"PCTPOVALL_2023"</span>, <span class="st">"MEDHHINC_2023"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">10</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   FIPS_Code Stabr      Area_Name      Attribute   Value
+1          0    US  United States PCTPOVALL_2023    12.5
+2          0    US  United States  MEDHHINC_2023 77719.0
+3       1000    AL        Alabama PCTPOVALL_2023    15.7
+4       1000    AL        Alabama  MEDHHINC_2023 62248.0
+5       1001    AL Autauga County PCTPOVALL_2023    11.7
+6       1001    AL Autauga County  MEDHHINC_2023 68857.0
+7       1003    AL Baldwin County PCTPOVALL_2023    10.0
+8       1003    AL Baldwin County  MEDHHINC_2023 74248.0
+9       1005    AL Barbour County PCTPOVALL_2023    25.5
+10      1005    AL Barbour County  MEDHHINC_2023 45298.0</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>poverty_clean <span class="ot">&lt;-</span> poverty <span class="sc">|&gt;</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>    Attribute <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"PCTPOVALL_2023"</span>, <span class="st">"MEDHHINC_2023"</span>),</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>    FIPS_Code <span class="sc">&gt;</span> <span class="dv">0</span>,</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>    FIPS_Code <span class="sc">%%</span> <span class="dv">1000</span> <span class="sc">!=</span> <span class="dv">0</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">FIPS_Code =</span> <span class="fu">sprintf</span>(<span class="st">"%05d"</span>, FIPS_Code)) <span class="sc">|&gt;</span></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(FIPS_Code, <span class="at">State =</span> Stabr, <span class="at">County =</span> Area_Name, Attribute, Value) <span class="sc">|&gt;</span></span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> Attribute, <span class="at">values_from =</span> Value) <span class="sc">|&gt;</span></span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(</span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">poverty_rate =</span> PCTPOVALL_2023,</span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">median_income =</span> MEDHHINC_2023</span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(poverty_clean)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 5
+  FIPS_Code State County         poverty_rate median_income
+  &lt;chr&gt;     &lt;chr&gt; &lt;chr&gt;                 &lt;dbl&gt;         &lt;dbl&gt;
+1 01001     AL    Autauga County         11.7         68857
+2 01003     AL    Baldwin County         10           74248
+3 01005     AL    Barbour County         25.5         45298
+4 01007     AL    Bibb County            19.4         56025
+5 01009     AL    Blount County          12.8         64962
+6 01011     AL    Bullock County         33.6         36204</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(poverty_clean)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3143    5</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(poverty_clean)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  FIPS_Code            State              County           poverty_rate  
+ Length:3143        Length:3143        Length:3143        Min.   : 3.30  
+ Class :character   Class :character   Class :character   1st Qu.:10.60  
+ Mode  :character   Mode  :character   Mode  :character   Median :13.60  
+                                                          Mean   :14.49  
+                                                          3rd Qu.:17.40  
+                                                          Max.   :49.60  
+ median_income   
+ Min.   : 28579  
+ 1st Qu.: 54616  
+ Median : 62851  
+ Mean   : 65562  
+ 3rd Qu.: 73074  
+ Max.   :173655  </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>education_clean <span class="ot">&lt;-</span> education <span class="sc">|&gt;</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>    Attribute <span class="sc">%in%</span> <span class="fu">c</span>(</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Percent of adults who are not high school graduates, 2019-23"</span>,</span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Percent of adults who are high school graduates (or equivalent), 2019-23"</span>,</span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Percent of adults completing some college or associate degree, 2019-23"</span>,</span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Percent of adults with a bachelor's degree or higher, 2019-23"</span></span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>    FIPS.Code <span class="sc">&gt;</span> <span class="dv">0</span>,</span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>    FIPS.Code <span class="sc">%%</span> <span class="dv">1000</span> <span class="sc">!=</span> <span class="dv">0</span></span>
+<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">FIPS.Code =</span> <span class="fu">sprintf</span>(<span class="st">"%05d"</span>, FIPS.Code)) <span class="sc">|&gt;</span></span>
+<span id="cb31-13"><a href="#cb31-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(FIPS.Code, State, <span class="at">County =</span> Area.name, Attribute, Value) <span class="sc">|&gt;</span></span>
+<span id="cb31-14"><a href="#cb31-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> Attribute, <span class="at">values_from =</span> Value) <span class="sc">|&gt;</span></span>
+<span id="cb31-15"><a href="#cb31-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(</span>
+<span id="cb31-16"><a href="#cb31-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">less_than_high_school =</span> <span class="st">`</span><span class="at">Percent of adults who are not high school graduates, 2019-23</span><span class="st">`</span>,</span>
+<span id="cb31-17"><a href="#cb31-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">high_school =</span> <span class="st">`</span><span class="at">Percent of adults who are high school graduates (or equivalent), 2019-23</span><span class="st">`</span>,</span>
+<span id="cb31-18"><a href="#cb31-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">some_college =</span> <span class="st">`</span><span class="at">Percent of adults completing some college or associate degree, 2019-23</span><span class="st">`</span>,</span>
+<span id="cb31-19"><a href="#cb31-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">bachelors_or_higher =</span> <span class="st">`</span><span class="at">Percent of adults with a bachelor's degree or higher, 2019-23</span><span class="st">`</span></span>
+<span id="cb31-20"><a href="#cb31-20" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb31-21"><a href="#cb31-21" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(education_clean)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 7
+  FIPS.Code State County         less_than_high_school high_school some_college
+  &lt;chr&gt;     &lt;chr&gt; &lt;chr&gt;                          &lt;dbl&gt;       &lt;dbl&gt;        &lt;dbl&gt;
+1 01001     AL    Autauga County                  9.72        32.7         29.3
+2 01003     AL    Baldwin County                  8.27        27.5         31.4
+3 01005     AL    Barbour County                 22.2         37.6         28.7
+4 01007     AL    Bibb County                    19.7         41.1         27.7
+5 01009     AL    Blount County                  17.3         35.6         31.5
+6 01011     AL    Bullock County                 26.0         40.6         24.5
+# ℹ 1 more variable: bachelors_or_higher &lt;dbl&gt;</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(education_clean)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3222    7</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(education_clean)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  FIPS.Code            State              County          less_than_high_school
+ Length:3222        Length:3222        Length:3222        Min.   : 0.000       
+ Class :character   Class :character   Class :character   1st Qu.: 7.305       
+ Mode  :character   Mode  :character   Mode  :character   Median :10.264       
+                                                          Mean   :11.504       
+                                                          3rd Qu.:14.711       
+                                                          Max.   :53.191       
+  high_school      some_college    bachelors_or_higher
+ Min.   : 6.105   Min.   : 9.396   Min.   : 0.00      
+ 1st Qu.:28.735   1st Qu.:27.133   1st Qu.:17.08      
+ Median :33.822   Median :30.729   Median :21.53      
+ Mean   :33.721   Mean   :30.676   Mean   :24.10      
+ 3rd Qu.:39.369   3rd Qu.:34.129   3rd Qu.:28.68      
+ Max.   :55.202   Max.   :73.077   Max.   :79.73      </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>combined_data <span class="ot">&lt;-</span> education_clean <span class="sc">|&gt;</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">inner_join</span>(poverty_clean, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"FIPS.Code"</span> <span class="ot">=</span> <span class="st">"FIPS_Code"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>combined_data <span class="ot">&lt;-</span> combined_data <span class="sc">|&gt;</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>    FIPS.Code,</span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">State =</span> State.x,</span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">County =</span> County.x,</span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>    less_than_high_school,</span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>    high_school,</span>
+<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a>    some_college,</span>
+<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a>    bachelors_or_higher,</span>
+<span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a>    poverty_rate,</span>
+<span id="cb38-11"><a href="#cb38-11" aria-hidden="true" tabindex="-1"></a>    median_income</span>
+<span id="cb38-12"><a href="#cb38-12" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(combined_data)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3143    9</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(combined_data)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 9
+  FIPS.Code State County         less_than_high_school high_school some_college
+  &lt;chr&gt;     &lt;chr&gt; &lt;chr&gt;                          &lt;dbl&gt;       &lt;dbl&gt;        &lt;dbl&gt;
+1 01001     AL    Autauga County                  9.72        32.7         29.3
+2 01003     AL    Baldwin County                  8.27        27.5         31.4
+3 01005     AL    Barbour County                 22.2         37.6         28.7
+4 01007     AL    Bibb County                    19.7         41.1         27.7
+5 01009     AL    Blount County                  17.3         35.6         31.5
+6 01011     AL    Bullock County                 26.0         40.6         24.5
+# ℹ 3 more variables: bachelors_or_higher &lt;dbl&gt;, poverty_rate &lt;dbl&gt;,
+#   median_income &lt;dbl&gt;</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="fu">colSums</span>(<span class="fu">is.na</span>(combined_data))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>            FIPS.Code                 State                County 
+                    0                     0                     0 
+less_than_high_school           high_school          some_college 
+                    0                     0                     0 
+  bachelors_or_higher          poverty_rate         median_income 
+                    0                     0                     0 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">duplicated</span>(combined_data<span class="sc">$</span>FIPS.Code))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>combined_data <span class="ot">&lt;-</span> combined_data <span class="sc">|&gt;</span></span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">education_total =</span> less_than_high_school <span class="sc">+</span></span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>      high_school <span class="sc">+</span></span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a>      some_college <span class="sc">+</span></span>
+<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a>      bachelors_or_higher</span>
+<span id="cb47-7"><a href="#cb47-7" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb47-8"><a href="#cb47-8" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(combined_data<span class="sc">$</span>education_total)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+    100     100     100     100     100     100 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>combined_data <span class="sc">|&gt;</span></span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">abs</span>(education_total <span class="sc">-</span> <span class="dv">100</span>) <span class="sc">&gt;</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(County, State, education_total)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 0 × 3
+# ℹ 3 variables: County &lt;chr&gt;, State &lt;chr&gt;, education_total &lt;dbl&gt;</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(combined_data <span class="sc">|&gt;</span></span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(</span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>    median_income,</span>
+<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a>    poverty_rate,</span>
+<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a>    less_than_high_school,</span>
+<span id="cb51-6"><a href="#cb51-6" aria-hidden="true" tabindex="-1"></a>    high_school,</span>
+<span id="cb51-7"><a href="#cb51-7" aria-hidden="true" tabindex="-1"></a>    some_college,</span>
+<span id="cb51-8"><a href="#cb51-8" aria-hidden="true" tabindex="-1"></a>    bachelors_or_higher</span>
+<span id="cb51-9"><a href="#cb51-9" aria-hidden="true" tabindex="-1"></a>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> median_income     poverty_rate   less_than_high_school  high_school    
+ Min.   : 28579   Min.   : 3.30   Min.   : 0.000        Min.   : 6.105  
+ 1st Qu.: 54616   1st Qu.:10.60   1st Qu.: 7.252        1st Qu.:28.831  
+ Median : 62851   Median :13.60   Median :10.087        Median :33.932  
+ Mean   : 65562   Mean   :14.49   Mean   :11.235        Mean   :33.808  
+ 3rd Qu.: 73074   3rd Qu.:17.40   3rd Qu.:14.342        3rd Qu.:39.459  
+ Max.   :173655   Max.   :49.60   Max.   :53.191        Max.   :55.202  
+  some_college    bachelors_or_higher
+ Min.   : 9.396   Min.   : 0.00      
+ 1st Qu.:27.385   1st Qu.:17.00      
+ Median :30.850   Median :21.44      
+ Mean   :30.874   Mean   :24.08      
+ 3rd Qu.:34.208   3rd Qu.:28.72      
+ Max.   :73.077   Max.   :79.73      </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(combined_data, <span class="fu">aes</span>(<span class="at">x =</span> median_income)) <span class="sc">+</span></span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">30</span>) <span class="sc">+</span></span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Distribution of Median Household Income Across Counties"</span>,</span>
+<span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Median Household Income ($)"</span>,</span>
+<span id="cb53-6"><a href="#cb53-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Number of Counties"</span></span>
+<span id="cb53-7"><a href="#cb53-7" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="m154final_files/figure-html/unnamed-chunk-20-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(combined_data, <span class="fu">aes</span>(<span class="at">x =</span> poverty_rate)) <span class="sc">+</span></span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">30</span>) <span class="sc">+</span></span>
+<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Distribution of Poverty Rates Across Counties"</span>,</span>
+<span id="cb54-5"><a href="#cb54-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Poverty Rate (%)"</span>,</span>
+<span id="cb54-6"><a href="#cb54-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Number of Counties"</span></span>
+<span id="cb54-7"><a href="#cb54-7" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="m154final_files/figure-html/unnamed-chunk-21-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(combined_data, <span class="fu">aes</span>(<span class="at">x =</span> bachelors_or_higher)) <span class="sc">+</span></span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">30</span>) <span class="sc">+</span></span>
+<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Distribution of Bachelor's Degree Attainment Across Counties"</span>,</span>
+<span id="cb55-5"><a href="#cb55-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Adults with a Bachelor's Degree or Higher (%)"</span>,</span>
+<span id="cb55-6"><a href="#cb55-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Number of Counties"</span></span>
+<span id="cb55-7"><a href="#cb55-7" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="m154final_files/figure-html/unnamed-chunk-22-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(combined_data, <span class="fu">aes</span>(<span class="at">x =</span> median_income, <span class="at">y =</span> bachelors_or_higher)) <span class="sc">+</span></span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Median Household Income and Bachelor's Degree Attainment"</span>,</span>
+<span id="cb56-6"><a href="#cb56-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Median Household Income ($)"</span>,</span>
+<span id="cb56-7"><a href="#cb56-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Adults with a Bachelor's Degree or Higher (%)"</span></span>
+<span id="cb56-8"><a href="#cb56-8" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="m154final_files/figure-html/unnamed-chunk-23-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(combined_data, <span class="fu">aes</span>(<span class="at">x =</span> poverty_rate, <span class="at">y =</span> less_than_high_school)) <span class="sc">+</span></span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb58-3"><a href="#cb58-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb58-4"><a href="#cb58-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb58-5"><a href="#cb58-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Poverty Rates and Educational Attainment"</span>,</span>
+<span id="cb58-6"><a href="#cb58-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Poverty Rate (%)"</span>,</span>
+<span id="cb58-7"><a href="#cb58-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Adults Without a High School Diploma (%)"</span></span>
+<span id="cb58-8"><a href="#cb58-8" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="m154final_files/figure-html/unnamed-chunk-24-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>( <span class="fu">cor</span>(</span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>    combined_data <span class="sc">|&gt;</span></span>
+<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a>      <span class="fu">select</span>(</span>
+<span id="cb60-4"><a href="#cb60-4" aria-hidden="true" tabindex="-1"></a>        median_income,</span>
+<span id="cb60-5"><a href="#cb60-5" aria-hidden="true" tabindex="-1"></a>        poverty_rate,</span>
+<span id="cb60-6"><a href="#cb60-6" aria-hidden="true" tabindex="-1"></a>        less_than_high_school,</span>
+<span id="cb60-7"><a href="#cb60-7" aria-hidden="true" tabindex="-1"></a>        bachelors_or_higher</span>
+<span id="cb60-8"><a href="#cb60-8" aria-hidden="true" tabindex="-1"></a>) ),</span>
+<span id="cb60-9"><a href="#cb60-9" aria-hidden="true" tabindex="-1"></a><span class="dv">3</span></span>
+<span id="cb60-10"><a href="#cb60-10" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                      median_income poverty_rate less_than_high_school
+median_income                 1.000       -0.763                -0.493
+poverty_rate                 -0.763        1.000                 0.629
+less_than_high_school        -0.493        0.629                 1.000
+bachelors_or_higher           0.725       -0.509                -0.569
+                      bachelors_or_higher
+median_income                       0.725
+poverty_rate                       -0.509
+less_than_high_school              -0.569
+bachelors_or_higher                 1.000</code></pre>
+</div>
+</div>
+<p>5.1 Generalized Linear Model (GLM)</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(combined_data)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "FIPS.Code"             "State"                 "County"               
+ [4] "less_than_high_school" "high_school"           "some_college"         
+ [7] "bachelors_or_higher"   "poverty_rate"          "median_income"        
+[10] "education_total"      </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a>glm_model <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
+<span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a>  bachelors_or_higher <span class="sc">~</span> median_income <span class="sc">+</span> poverty_rate,</span>
+<span id="cb64-3"><a href="#cb64-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> combined_data,</span>
+<span id="cb64-4"><a href="#cb64-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">family =</span> <span class="fu">gaussian</span>()</span>
+<span id="cb64-5"><a href="#cb64-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb64-6"><a href="#cb64-6" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(glm_model)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+glm(formula = bachelors_or_higher ~ median_income + poverty_rate, 
+    family = gaussian(), data = combined_data)
+
+Coefficients:
+                Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)   -1.129e+01  1.200e+00  -9.407  &lt; 2e-16 ***
+median_income  4.964e-04  1.165e-05  42.598  &lt; 2e-16 ***
+poverty_rate   1.947e-01  3.472e-02   5.608 2.23e-08 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+(Dispersion parameter for gaussian family taken to be 48.76491)
+
+    Null deviance: 326141  on 3142  degrees of freedom
+Residual deviance: 153122  on 3140  degrees of freedom
+AIC: 21141
+
+Number of Fisher Scoring iterations: 2</code></pre>
+</div>
+</div>
+<section id="looking-at-median-household-income-poverty-rate-and-the-adults-with-a-bachelors-degree-or-higher-we-looked-at-the-association-of-these-three-using-a-glm.-both-predictors-are-statistically-significant-at-the-0.05-level-where-the-median-household-income-increase-of-1000-is-associated-with-an-increase-of-about-0.496-percentage-point-in-a-bachelors-degree.-as-for-poverty-rate-when-holding-the-median-income-constant-one-percentage-point-increase-is-associated-with-an-estimated-0.195-percentage-point-increase-in-a-bachelors-degree.-keeping-in-mind-these-are-associations-and-not-describing-causation.-next-we-check-for-multicollinearity." class="level1">
+<h1>Looking at median household income, poverty rate, and the adults with a bachelor’s degree or higher, we looked at the association of these three using a GLM. Both predictors are statistically significant at the 0.05 level where the median household income increase of $1000 is associated with an increase of about 0.496 percentage point in a bachelor’s degree. As for poverty rate, when holding the median income constant, one percentage point increase is associated with an estimated 0.195 percentage point increase in a bachelor’s degree. Keeping in mind these are associations and not describing causation. Next we check for multicollinearity.</h1>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(combined_data<span class="sc">$</span>median_income,</span>
+<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a>    combined_data<span class="sc">$</span>poverty_rate,</span>
+<span id="cb66-3"><a href="#cb66-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">use =</span> <span class="st">"complete.obs"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] -0.7632024</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb68"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(car)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: package 'car' was built under R version 4.5.2</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Loading required package: carData</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: package 'carData' was built under R version 4.5.2</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Attaching package: 'car'</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following object is masked from 'package:dplyr':
+
+    recode</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following object is masked from 'package:purrr':
+
+    some</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb75"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a><span class="fu">vif</span>(glm_model)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>median_income  poverty_rate 
+     2.395083      2.395083 </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb77"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>))</span>
+<span id="cb77-2"><a href="#cb77-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(glm_model)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="m154final_files/figure-html/unnamed-chunk-28-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="sourceCode cell-code" id="cb78"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="both-median-income-and-poverty-rate-had-a-vif-of-about-2.40-which-shows-that-multicollinearity-is-not-too-strong-but-also-again-remembering-this-is-county-level-data-and-associations-a-limitation-that-can-be-further-explored." class="level1">
+<h1>Both median income and poverty rate had a VIF of about 2.40 which shows that multicollinearity is not too strong, but also again remembering this is county level data and associations, a limitation that can be further explored.</h1>
+<p>5.2 LASSO Regression</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb79"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(glmnet)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: package 'glmnet' was built under R version 4.5.2</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Loading required package: Matrix</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Attaching package: 'Matrix'</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following objects are masked from 'package:tidyr':
+
+    expand, pack, unpack</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Loaded glmnet 5.1</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb85"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb85-1"><a href="#cb85-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">154</span>)</span>
+<span id="cb85-2"><a href="#cb85-2" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">nrow</span>(combined_data)</span>
+<span id="cb85-3"><a href="#cb85-3" aria-hidden="true" tabindex="-1"></a>train_index <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">seq_len</span>(n), <span class="at">size =</span> <span class="fu">floor</span>(<span class="fl">0.8</span> <span class="sc">*</span> n))</span>
+<span id="cb85-4"><a href="#cb85-4" aria-hidden="true" tabindex="-1"></a>train_data <span class="ot">&lt;-</span> combined_data[train_index, ]</span>
+<span id="cb85-5"><a href="#cb85-5" aria-hidden="true" tabindex="-1"></a>test_data <span class="ot">&lt;-</span> combined_data[<span class="sc">-</span>train_index, ]</span>
+<span id="cb85-6"><a href="#cb85-6" aria-hidden="true" tabindex="-1"></a>x_train <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(</span>
+<span id="cb85-7"><a href="#cb85-7" aria-hidden="true" tabindex="-1"></a>  train_data[, <span class="fu">c</span>(<span class="st">"median_income"</span>, <span class="st">"poverty_rate"</span>)]</span>
+<span id="cb85-8"><a href="#cb85-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb85-9"><a href="#cb85-9" aria-hidden="true" tabindex="-1"></a>y_train <span class="ot">&lt;-</span> train_data<span class="sc">$</span>bachelors_or_higher</span>
+<span id="cb85-10"><a href="#cb85-10" aria-hidden="true" tabindex="-1"></a>x_test <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(</span>
+<span id="cb85-11"><a href="#cb85-11" aria-hidden="true" tabindex="-1"></a>  test_data[, <span class="fu">c</span>(<span class="st">"median_income"</span>, <span class="st">"poverty_rate"</span>)]</span>
+<span id="cb85-12"><a href="#cb85-12" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb85-13"><a href="#cb85-13" aria-hidden="true" tabindex="-1"></a>y_test <span class="ot">&lt;-</span> test_data<span class="sc">$</span>bachelors_or_higher</span>
+<span id="cb85-14"><a href="#cb85-14" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">154</span>)</span>
+<span id="cb85-15"><a href="#cb85-15" aria-hidden="true" tabindex="-1"></a>lasso_cv <span class="ot">&lt;-</span> <span class="fu">cv.glmnet</span>(</span>
+<span id="cb85-16"><a href="#cb85-16" aria-hidden="true" tabindex="-1"></a>  x_train,</span>
+<span id="cb85-17"><a href="#cb85-17" aria-hidden="true" tabindex="-1"></a>  y_train,</span>
+<span id="cb85-18"><a href="#cb85-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">alpha =</span> <span class="dv">1</span>,</span>
+<span id="cb85-19"><a href="#cb85-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">family =</span> <span class="st">"gaussian"</span></span>
+<span id="cb85-20"><a href="#cb85-20" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb85-21"><a href="#cb85-21" aria-hidden="true" tabindex="-1"></a>lasso_cv<span class="sc">$</span>lambda.min</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.0173755</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb87"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb87-1"><a href="#cb87-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(lasso_cv)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="m154final_files/figure-html/unnamed-chunk-29-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="sourceCode cell-code" id="cb88"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb88-1"><a href="#cb88-1" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(lasso_cv, <span class="at">s =</span> <span class="st">"lambda.min"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>3 x 1 sparse Matrix of class "dgCMatrix"
+                 lambda.min
+(Intercept)   -1.035730e+01
+median_income  4.872069e-04
+poverty_rate   1.702138e-01</code></pre>
+</div>
+</div>
+</section>
+<section id="looking-again-at-median-household-income-poverty-rate-and-bachelors-degree-we-used-lasso-regression-to-further-explore-this-relationship.-the-penalty-parameter-through-cross-validation-was-around-0.017-and-both-income-and-poverty-rate-had-nonzero-coefficients-which-means-none-were-removed-from-the-penalty.-they-stayed-similar-to-what-the-glm-observed-and-it-only-through-regularization-reduced-the-coefficient-estimates." class="level1">
+<h1>Looking again at median household income, poverty rate, and bachelor’s degree, we used LASSO regression to further explore this relationship. The penalty parameter, through cross-validation was around 0.017 and both income and poverty rate had nonzero coefficients which means none were removed from the penalty. They stayed similar to what the GLM observed and it only through regularization reduced the coefficient estimates.</h1>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb90"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb90-1"><a href="#cb90-1" aria-hidden="true" tabindex="-1"></a>glm_train <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
+<span id="cb90-2"><a href="#cb90-2" aria-hidden="true" tabindex="-1"></a>  bachelors_or_higher <span class="sc">~</span> median_income <span class="sc">+</span> poverty_rate,</span>
+<span id="cb90-3"><a href="#cb90-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> train_data,</span>
+<span id="cb90-4"><a href="#cb90-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">family =</span> <span class="fu">gaussian</span>()</span>
+<span id="cb90-5"><a href="#cb90-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb90-6"><a href="#cb90-6" aria-hidden="true" tabindex="-1"></a>glm_predictions <span class="ot">&lt;-</span> <span class="fu">predict</span>(</span>
+<span id="cb90-7"><a href="#cb90-7" aria-hidden="true" tabindex="-1"></a>  glm_train,</span>
+<span id="cb90-8"><a href="#cb90-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">newdata =</span> test_data</span>
+<span id="cb90-9"><a href="#cb90-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb90-10"><a href="#cb90-10" aria-hidden="true" tabindex="-1"></a>lasso_predictions <span class="ot">&lt;-</span> <span class="fu">predict</span>(</span>
+<span id="cb90-11"><a href="#cb90-11" aria-hidden="true" tabindex="-1"></a>  lasso_cv,</span>
+<span id="cb90-12"><a href="#cb90-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">newx =</span> x_test,</span>
+<span id="cb90-13"><a href="#cb90-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">s =</span> <span class="st">"lambda.min"</span></span>
+<span id="cb90-14"><a href="#cb90-14" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb90-15"><a href="#cb90-15" aria-hidden="true" tabindex="-1"></a>glm_rmse <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>(</span>
+<span id="cb90-16"><a href="#cb90-16" aria-hidden="true" tabindex="-1"></a>  (y_test <span class="sc">-</span> glm_predictions)<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb90-17"><a href="#cb90-17" aria-hidden="true" tabindex="-1"></a>))</span>
+<span id="cb90-18"><a href="#cb90-18" aria-hidden="true" tabindex="-1"></a>lasso_rmse <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>(</span>
+<span id="cb90-19"><a href="#cb90-19" aria-hidden="true" tabindex="-1"></a>  (y_test <span class="sc">-</span> <span class="fu">as.vector</span>(lasso_predictions))<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb90-20"><a href="#cb90-20" aria-hidden="true" tabindex="-1"></a>))</span>
+<span id="cb90-21"><a href="#cb90-21" aria-hidden="true" tabindex="-1"></a>comparison <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb90-22"><a href="#cb90-22" aria-hidden="true" tabindex="-1"></a>  <span class="at">Model =</span> <span class="fu">c</span>(<span class="st">"GLM"</span>, <span class="st">"LASSO"</span>),</span>
+<span id="cb90-23"><a href="#cb90-23" aria-hidden="true" tabindex="-1"></a>  <span class="at">Test_RMSE =</span> <span class="fu">c</span>(glm_rmse, lasso_rmse)</span>
+<span id="cb90-24"><a href="#cb90-24" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb90-25"><a href="#cb90-25" aria-hidden="true" tabindex="-1"></a>comparison</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Model Test_RMSE
+1   GLM  7.114027
+2 LASSO  7.115944</code></pre>
+</div>
+</div>
+</section>
+<section id="comparing-both-models-the-glm-was-a-bit-better-because-of-a-lower-rmse-but-overall-both-performed-well." class="level1">
+<h1>Comparing both models, the GLM was a bit better because of a lower RMSE but overall both performed well.</h1>
+<p>5.3 Dirichlet Regression</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb92"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb92-1"><a href="#cb92-1" aria-hidden="true" tabindex="-1"></a><span class="fu">colSums</span>(</span>
+<span id="cb92-2"><a href="#cb92-2" aria-hidden="true" tabindex="-1"></a>  combined_data[, <span class="fu">c</span>(</span>
+<span id="cb92-3"><a href="#cb92-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"less_than_high_school"</span>,</span>
+<span id="cb92-4"><a href="#cb92-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"high_school"</span>,</span>
+<span id="cb92-5"><a href="#cb92-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"some_college"</span>,</span>
+<span id="cb92-6"><a href="#cb92-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"bachelors_or_higher"</span></span>
+<span id="cb92-7"><a href="#cb92-7" aria-hidden="true" tabindex="-1"></a>  )] <span class="sc">==</span> <span class="dv">0</span>,</span>
+<span id="cb92-8"><a href="#cb92-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">na.rm =</span> <span class="cn">TRUE</span></span>
+<span id="cb92-9"><a href="#cb92-9" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>less_than_high_school           high_school          some_college 
+                    3                     0                     0 
+  bachelors_or_higher 
+                    1 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb94"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb94-1"><a href="#cb94-1" aria-hidden="true" tabindex="-1"></a>zero_counties <span class="ot">&lt;-</span> combined_data <span class="sc">|&gt;</span></span>
+<span id="cb94-2"><a href="#cb94-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(</span>
+<span id="cb94-3"><a href="#cb94-3" aria-hidden="true" tabindex="-1"></a>    less_than_high_school <span class="sc">==</span> <span class="dv">0</span> <span class="sc">|</span></span>
+<span id="cb94-4"><a href="#cb94-4" aria-hidden="true" tabindex="-1"></a>    high_school <span class="sc">==</span> <span class="dv">0</span> <span class="sc">|</span></span>
+<span id="cb94-5"><a href="#cb94-5" aria-hidden="true" tabindex="-1"></a>    some_college <span class="sc">==</span> <span class="dv">0</span> <span class="sc">|</span></span>
+<span id="cb94-6"><a href="#cb94-6" aria-hidden="true" tabindex="-1"></a>    bachelors_or_higher <span class="sc">==</span> <span class="dv">0</span></span>
+<span id="cb94-7"><a href="#cb94-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb94-8"><a href="#cb94-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(</span>
+<span id="cb94-9"><a href="#cb94-9" aria-hidden="true" tabindex="-1"></a>    State,</span>
+<span id="cb94-10"><a href="#cb94-10" aria-hidden="true" tabindex="-1"></a>    County,</span>
+<span id="cb94-11"><a href="#cb94-11" aria-hidden="true" tabindex="-1"></a>    less_than_high_school,</span>
+<span id="cb94-12"><a href="#cb94-12" aria-hidden="true" tabindex="-1"></a>    high_school,</span>
+<span id="cb94-13"><a href="#cb94-13" aria-hidden="true" tabindex="-1"></a>    some_college,</span>
+<span id="cb94-14"><a href="#cb94-14" aria-hidden="true" tabindex="-1"></a>    bachelors_or_higher</span>
+<span id="cb94-15"><a href="#cb94-15" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb94-16"><a href="#cb94-16" aria-hidden="true" tabindex="-1"></a>zero_counties</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 6
+  State County          less_than_high_school high_school some_college
+  &lt;chr&gt; &lt;chr&gt;                           &lt;dbl&gt;       &lt;dbl&gt;        &lt;dbl&gt;
+1 CO    Hinsdale County                  0           12.3         40.6
+2 CO    San Juan County                  0           28.8         24.0
+3 NE    Loup County                      0           33.3         40.7
+4 TX    Loving County                    5.77        21.2         73.1
+# ℹ 1 more variable: bachelors_or_higher &lt;dbl&gt;</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb96"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb96-1"><a href="#cb96-1" aria-hidden="true" tabindex="-1"></a>education_composition <span class="ot">&lt;-</span> combined_data <span class="sc">|&gt;</span></span>
+<span id="cb96-2"><a href="#cb96-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(</span>
+<span id="cb96-3"><a href="#cb96-3" aria-hidden="true" tabindex="-1"></a>    less_than_high_school,</span>
+<span id="cb96-4"><a href="#cb96-4" aria-hidden="true" tabindex="-1"></a>    high_school,</span>
+<span id="cb96-5"><a href="#cb96-5" aria-hidden="true" tabindex="-1"></a>    some_college,</span>
+<span id="cb96-6"><a href="#cb96-6" aria-hidden="true" tabindex="-1"></a>    bachelors_or_higher</span>
+<span id="cb96-7"><a href="#cb96-7" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb96-8"><a href="#cb96-8" aria-hidden="true" tabindex="-1"></a>education_proportions <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(education_composition) <span class="sc">/</span> <span class="dv">100</span></span>
+<span id="cb96-9"><a href="#cb96-9" aria-hidden="true" tabindex="-1"></a>education_proportions[education_proportions <span class="sc">==</span> <span class="dv">0</span>] <span class="ot">&lt;-</span> <span class="fl">0.0001</span></span>
+<span id="cb96-10"><a href="#cb96-10" aria-hidden="true" tabindex="-1"></a>education_proportions <span class="ot">&lt;-</span> education_proportions <span class="sc">/</span></span>
+<span id="cb96-11"><a href="#cb96-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rowSums</span>(education_proportions)</span>
+<span id="cb96-12"><a href="#cb96-12" aria-hidden="true" tabindex="-1"></a><span class="fu">apply</span>(education_proportions, <span class="dv">2</span>, min)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>less_than_high_school           high_school          some_college 
+           0.00009999            0.06104622            0.09396391 
+  bachelors_or_higher 
+           0.00009999 </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb98"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb98-1"><a href="#cb98-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">rowSums</span>(education_proportions))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+      1       1       1       1       1       1 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb100"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb100-1"><a href="#cb100-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(DirichletReg)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: package 'DirichletReg' was built under R version 4.5.2</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Loading required package: Formula</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: package 'Formula' was built under R version 4.5.2</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb104"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb104-1"><a href="#cb104-1" aria-hidden="true" tabindex="-1"></a>education_comp <span class="ot">&lt;-</span> <span class="fu">DR_data</span>(education_proportions)</span>
+<span id="cb104-2"><a href="#cb104-2" aria-hidden="true" tabindex="-1"></a>dirichlet_data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb104-3"><a href="#cb104-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">education_comp =</span> education_comp,</span>
+<span id="cb104-4"><a href="#cb104-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">median_income_10k =</span> combined_data<span class="sc">$</span>median_income <span class="sc">/</span> <span class="dv">10000</span>,</span>
+<span id="cb104-5"><a href="#cb104-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">poverty_rate =</span> combined_data<span class="sc">$</span>poverty_rate</span>
+<span id="cb104-6"><a href="#cb104-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb104-7"><a href="#cb104-7" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(dirichlet_data)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  education_comp.less_than_high_school education_comp.high_school
+1                           0.09721098                 0.32675939
+2                           0.08268600                 0.27542038
+3                           0.22186295                 0.37604947
+4                           0.19659783                 0.41127362
+5                           0.17303798                 0.35617575
+6                           0.25955544                 0.40580103
+  education_comp.some_college education_comp.bachelors_or_higher
+1                  0.29320284                         0.28282680
+2                  0.31391725                         0.32797637
+3                  0.28744044                         0.11464715
+4                  0.27744649                         0.11468207
+5                  0.31499597                         0.15579030
+6                  0.24464625                         0.08999729
+  median_income_10k poverty_rate
+1            6.8857         11.7
+2            7.4248         10.0
+3            4.5298         25.5
+4            5.6025         19.4
+5            6.4962         12.8
+6            3.6204         33.6</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb106"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb106-1"><a href="#cb106-1" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(education_comp)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 12572</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb108"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb108-1"><a href="#cb108-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(education_proportions)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3143    4</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb110"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb110-1"><a href="#cb110-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(combined_data)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3143</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb112"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb112-1"><a href="#cb112-1" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(combined_data<span class="sc">$</span>median_income)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3143</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb114"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb114-1"><a href="#cb114-1" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(combined_data<span class="sc">$</span>poverty_rate)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3143</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb116"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb116-1"><a href="#cb116-1" aria-hidden="true" tabindex="-1"></a>dirichlet_data <span class="ot">&lt;-</span> combined_data <span class="sc">|&gt;</span></span>
+<span id="cb116-2"><a href="#cb116-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(</span>
+<span id="cb116-3"><a href="#cb116-3" aria-hidden="true" tabindex="-1"></a>    less_than_high_school,</span>
+<span id="cb116-4"><a href="#cb116-4" aria-hidden="true" tabindex="-1"></a>    high_school,</span>
+<span id="cb116-5"><a href="#cb116-5" aria-hidden="true" tabindex="-1"></a>    some_college,</span>
+<span id="cb116-6"><a href="#cb116-6" aria-hidden="true" tabindex="-1"></a>    bachelors_or_higher,</span>
+<span id="cb116-7"><a href="#cb116-7" aria-hidden="true" tabindex="-1"></a>    median_income,</span>
+<span id="cb116-8"><a href="#cb116-8" aria-hidden="true" tabindex="-1"></a>    poverty_rate</span>
+<span id="cb116-9"><a href="#cb116-9" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb116-10"><a href="#cb116-10" aria-hidden="true" tabindex="-1"></a>education_proportions <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(</span>
+<span id="cb116-11"><a href="#cb116-11" aria-hidden="true" tabindex="-1"></a>  dirichlet_data[, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]</span>
+<span id="cb116-12"><a href="#cb116-12" aria-hidden="true" tabindex="-1"></a>) <span class="sc">/</span> <span class="dv">100</span></span>
+<span id="cb116-13"><a href="#cb116-13" aria-hidden="true" tabindex="-1"></a>education_proportions[education_proportions <span class="sc">==</span> <span class="dv">0</span>] <span class="ot">&lt;-</span> <span class="fl">0.0001</span></span>
+<span id="cb116-14"><a href="#cb116-14" aria-hidden="true" tabindex="-1"></a>education_proportions <span class="ot">&lt;-</span> education_proportions <span class="sc">/</span></span>
+<span id="cb116-15"><a href="#cb116-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rowSums</span>(education_proportions)</span>
+<span id="cb116-16"><a href="#cb116-16" aria-hidden="true" tabindex="-1"></a>education_comp <span class="ot">&lt;-</span> <span class="fu">DR_data</span>(education_proportions)</span>
+<span id="cb116-17"><a href="#cb116-17" aria-hidden="true" tabindex="-1"></a>dirichlet_data<span class="sc">$</span>median_income_10k <span class="ot">&lt;-</span></span>
+<span id="cb116-18"><a href="#cb116-18" aria-hidden="true" tabindex="-1"></a>  dirichlet_data<span class="sc">$</span>median_income <span class="sc">/</span> <span class="dv">10000</span></span>
+<span id="cb116-19"><a href="#cb116-19" aria-hidden="true" tabindex="-1"></a>dirichlet_model <span class="ot">&lt;-</span> <span class="fu">DirichReg</span>(</span>
+<span id="cb116-20"><a href="#cb116-20" aria-hidden="true" tabindex="-1"></a>  education_comp <span class="sc">~</span> median_income_10k <span class="sc">+</span> poverty_rate,</span>
+<span id="cb116-21"><a href="#cb116-21" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> dirichlet_data</span>
+<span id="cb116-22"><a href="#cb116-22" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb116-23"><a href="#cb116-23" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(dirichlet_model)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Call:
+DirichReg(formula = education_comp ~ median_income_10k + poverty_rate, data =
+dirichlet_data)
+
+Standardized Residuals:
+                           Min       1Q   Median      3Q      Max
+less_than_high_school  -3.4820  -0.6486  -0.1693  0.4798  11.2487
+high_school            -5.4135  -0.6671  -0.0254  0.6774   3.3007
+some_college           -3.2811  -0.5531  -0.0734  0.4607   6.4926
+bachelors_or_higher    -5.2371  -0.7720  -0.1635  0.6571  11.6048
+
+------------------------------------------------------------------
+Beta-Coefficients for variable no. 1: less_than_high_school
+                  Estimate Std. Error z value Pr(&gt;|z|)    
+(Intercept)        2.41998    0.13069  18.517  &lt; 2e-16 ***
+median_income_10k -0.13472    0.01379  -9.768  &lt; 2e-16 ***
+poverty_rate       0.01765    0.00346   5.103 3.35e-07 ***
+------------------------------------------------------------------
+Beta-Coefficients for variable no. 2: high_school
+                   Estimate Std. Error z value Pr(&gt;|z|)    
+(Intercept)        4.753427   0.132823  35.788  &lt; 2e-16 ***
+median_income_10k -0.209688   0.013257 -15.817  &lt; 2e-16 ***
+poverty_rate      -0.031544   0.003853  -8.186  2.7e-16 ***
+------------------------------------------------------------------
+Beta-Coefficients for variable no. 3: some_college
+                   Estimate Std. Error z value Pr(&gt;|z|)    
+(Intercept)        4.368208   0.134528   32.47   &lt;2e-16 ***
+median_income_10k -0.142476   0.013247  -10.76   &lt;2e-16 ***
+poverty_rate      -0.040540   0.003962  -10.23   &lt;2e-16 ***
+------------------------------------------------------------------
+Beta-Coefficients for variable no. 4: bachelors_or_higher
+                   Estimate Std. Error z value Pr(&gt;|z|)    
+(Intercept)        2.516994   0.134294  18.742  &lt; 2e-16 ***
+median_income_10k  0.058549   0.013408   4.367 1.26e-05 ***
+poverty_rate      -0.024656   0.003823  -6.449 1.12e-10 ***
+------------------------------------------------------------------
+Significance codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Log-likelihood: 15222 on 12 df (224 BFGS + 1 NR Iterations)
+AIC: -30420, BIC: -30347
+Number of Observations: 3143
+Link: Log
+Parametrization: common</code></pre>
+</div>
+</div>
+</section>
+<section id="the-model-shows-how-median-household-income-and-poverty-rate-are-associated-in-relation-to-educational-attainment-across-counties.-each-of-the-four-education-categories-are-proportions-that-add-up-to-100-or-in-other-words-using-a-dirichlet-regression.-as-the-median-income-increases-so-does-the-education-to-bachelors-or-higher-while-higher-poverty-rates-are-associated-with-adults-who-receive-less-than-a-high-school-degree.-again-these-are-all-associations-and-not-causations-and-the-coefficients-are-also-on-a-log-scale-not-a-percentage-point." class="level1">
+<h1>The model shows how median household income and poverty rate are associated in relation to educational attainment across counties. Each of the four education categories are proportions that add up to 100%, or in other words using a Dirichlet regression. As the median income increases so does the education to bachelor’s or higher, while higher poverty rates are associated with adults who receive less than a high school degree. Again these are all associations and not causations and the coefficients are also on a log scale, not a percentage point.</h1>
+<p>5.4 Naive Bayes classification</p>
+</section>
+<section id="changing-the-percentage-to-categorical-percentage-for-educational-attainment-we-split-them-into-two-groups.-one-being-above-the-training-set-median-and-the-other-at-or-below-the-median-for-the-countys-bachelors-or-higher-percentage." class="level1">
+<h1>Changing the percentage to categorical percentage for educational attainment, we split them into two groups. One being above the training set median and the other at or below the median for the county’s bachelors or higher percentage.</h1>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb118"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb118-1"><a href="#cb118-1" aria-hidden="true" tabindex="-1"></a>education_median <span class="ot">&lt;-</span> <span class="fu">median</span>(train_data<span class="sc">$</span>bachelors_or_higher)</span>
+<span id="cb118-2"><a href="#cb118-2" aria-hidden="true" tabindex="-1"></a>train_data<span class="sc">$</span>education_level <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(</span>
+<span id="cb118-3"><a href="#cb118-3" aria-hidden="true" tabindex="-1"></a>  train_data<span class="sc">$</span>bachelors_or_higher <span class="sc">&gt;</span> education_median,</span>
+<span id="cb118-4"><a href="#cb118-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Above median"</span>,</span>
+<span id="cb118-5"><a href="#cb118-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"At or below median"</span></span>
+<span id="cb118-6"><a href="#cb118-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb118-7"><a href="#cb118-7" aria-hidden="true" tabindex="-1"></a>test_data<span class="sc">$</span>education_level <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(</span>
+<span id="cb118-8"><a href="#cb118-8" aria-hidden="true" tabindex="-1"></a>  test_data<span class="sc">$</span>bachelors_or_higher <span class="sc">&gt;</span> education_median,</span>
+<span id="cb118-9"><a href="#cb118-9" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Above median"</span>,</span>
+<span id="cb118-10"><a href="#cb118-10" aria-hidden="true" tabindex="-1"></a>  <span class="st">"At or below median"</span></span>
+<span id="cb118-11"><a href="#cb118-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb118-12"><a href="#cb118-12" aria-hidden="true" tabindex="-1"></a>train_data<span class="sc">$</span>education_level <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(train_data<span class="sc">$</span>education_level)</span>
+<span id="cb118-13"><a href="#cb118-13" aria-hidden="true" tabindex="-1"></a>test_data<span class="sc">$</span>education_level <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(test_data<span class="sc">$</span>education_level)</span>
+<span id="cb118-14"><a href="#cb118-14" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(train_data<span class="sc">$</span>education_level)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+      Above median At or below median 
+              1257               1257 </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb120"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb120-1"><a href="#cb120-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(test_data<span class="sc">$</span>education_level)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+      Above median At or below median 
+               318                311 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb122"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb122-1"><a href="#cb122-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(e1071)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Attaching package: 'e1071'</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following object is masked from 'package:ggplot2':
+
+    element</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb125"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb125-1"><a href="#cb125-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">154</span>)</span>
+<span id="cb125-2"><a href="#cb125-2" aria-hidden="true" tabindex="-1"></a>nb_model <span class="ot">&lt;-</span> <span class="fu">naiveBayes</span>(</span>
+<span id="cb125-3"><a href="#cb125-3" aria-hidden="true" tabindex="-1"></a>  education_level <span class="sc">~</span> median_income <span class="sc">+</span> poverty_rate,</span>
+<span id="cb125-4"><a href="#cb125-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> train_data</span>
+<span id="cb125-5"><a href="#cb125-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb125-6"><a href="#cb125-6" aria-hidden="true" tabindex="-1"></a>nb_model</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Naive Bayes Classifier for Discrete Predictors
+
+Call:
+naiveBayes.default(x = X, y = Y, laplace = laplace)
+
+A-priori probabilities:
+Y
+      Above median At or below median 
+               0.5                0.5 
+
+Conditional probabilities:
+                    median_income
+Y                       [,1]      [,2]
+  Above median       74003.9 17293.728
+  At or below median 56860.0  9990.874
+
+                    poverty_rate
+Y                        [,1]     [,2]
+  Above median       11.95036 3.997354
+  At or below median 17.07414 5.693959</code></pre>
+</div>
+</div>
+</section>
+<section id="the-model-shows-that-counties-in-the-above-median-group-have-a-higher-median-income-of-74003-than-counties-at-or-below-the-median-group-56860.-the-poverty-rate-for-above-median-was-less-than-at-or-below-median-11.95-with-17.07." class="level1">
+<h1>The model shows that counties in the above median group have a higher median income of 74003 than counties at or below the median group, 56860. The poverty rate for above median was less than at or below median, 11.95% with 17.07%.</h1>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb127"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb127-1"><a href="#cb127-1" aria-hidden="true" tabindex="-1"></a>nb_predictions <span class="ot">&lt;-</span> <span class="fu">predict</span>(</span>
+<span id="cb127-2"><a href="#cb127-2" aria-hidden="true" tabindex="-1"></a>  nb_model,</span>
+<span id="cb127-3"><a href="#cb127-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">newdata =</span> test_data</span>
+<span id="cb127-4"><a href="#cb127-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb127-5"><a href="#cb127-5" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(</span>
+<span id="cb127-6"><a href="#cb127-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">Predicted =</span> nb_predictions,</span>
+<span id="cb127-7"><a href="#cb127-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">Actual =</span> test_data<span class="sc">$</span>education_level</span>
+<span id="cb127-8"><a href="#cb127-8" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                    Actual
+Predicted            Above median At or below median
+  Above median                229                 91
+  At or below median           89                220</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb129"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb129-1"><a href="#cb129-1" aria-hidden="true" tabindex="-1"></a>nb_accuracy <span class="ot">&lt;-</span> <span class="fu">mean</span>(</span>
+<span id="cb129-2"><a href="#cb129-2" aria-hidden="true" tabindex="-1"></a>  nb_predictions <span class="sc">==</span> test_data<span class="sc">$</span>education_level</span>
+<span id="cb129-3"><a href="#cb129-3" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb129-4"><a href="#cb129-4" aria-hidden="true" tabindex="-1"></a>nb_accuracy</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.7138315</code></pre>
+</div>
+</div>
+</section>
+<section id="the-model-was-able-to-get-an-accuracy-of-about-71.38-correctly-identifying-229-counties-with-above-median-and-220-counties-with-at-or-below-median.-however-it-did-mis-classify-180-counties.-this-further-supports-our-question-that-median-income-and-poverty-rate-are-useful-for-looking-at-counties-by-educational-attainment-but-also-that-it-is-not-the-only-factor-counting-for-differences-in-education." class="level1">
+<h1>The model was able to get an accuracy of about 71.38%, correctly identifying 229 counties with above median and 220 counties with at or below median. However, it did mis-classify 180 counties. This further supports our question that median income and poverty rate are useful for looking at counties by educational attainment, but also that it is not the only factor counting for differences in education.</h1>
+</section>
+<section id="the-models-we-tested-provide-enough-evidence-to-show-the-household-income-and-poverty-rates-are-associated-with-educational-attainment.-with-glm-and-lasso-almost-being-the-same-dirichlet-saw-the-distribution-of-education-and-naive-bayes-in-groups." class="level1">
+<h1>The models we tested provide enough evidence to show the household income and poverty rates are associated with educational attainment. With GLM and LASSO almost being the same, Dirichlet saw the distribution of education and Naive Bayes in groups.</h1>
+<p>Limitations and Conclusions</p>
+</section>
+<section id="we-first-did-an-analysis-using-county-level-data-that-showed-the-relationships-of-income-to-education-attainment.-there-is-an-association-between-higher-incomes-with-higher-education-attainment-but-it-can-not-be-said-to-be-causation.-it-can-not-be-concluded-to-the-greater-population-as-this-is-a-small-example.-we-then-looked-at-median-household-income-and-poverty-rate-as-predictors.-incorporating-topics-from-class-such-as-glm-and-lasso-models-we-were-able-to-conclude-there-is-a-linear-relationship-between-the-predictors-and-a-bachelors-or-higher.-one-limitation-is-the-naive-bayes-as-it-assumes-for-predictors-to-be-conditionally-independent-yet-median-income-and-poverty-rate-were-negatively-correlated.-this-makes-us-concerned-about-whether-independence-is-true.-again-our-associations-are-patterns-we-noticed-and-not-necessarily-causal-relationships-as-well-as-different-results-may-appear-with-a-different-random-split." class="level1">
+<h1>We first did an analysis using county level data that showed the relationships of income to education attainment. There is an association between higher incomes with higher education attainment, but it can not be said to be causation. It can not be concluded to the greater population as this is a small example. We then looked at median household income and poverty rate as predictors. Incorporating topics from class such as GLM and LASSO models we were able to conclude there is a linear relationship between the predictors and a bachelor’s or higher. One limitation is the Naive Bayes as it assumes for predictors to be conditionally independent, yet median income and poverty rate were negatively correlated. This makes us concerned about whether independence is true. Again, our associations are patterns we noticed and not necessarily causal relationships as well as different results may appear with a different random split.</h1>
+</section>
+<section id="to-conclude-our-project-results-we-looked-at-the-relationship-between-household-income-poverty-rates-and-educational-attainment-across-3143-counties.-the-four-methods-we-used-were-glm-lasso-dirichlet-regression-and-naive-bayes-classification-to-show-that-there-is-an-association-with-the-different-educational-attainment-one-may-receive.-those-with-a-higher-median-income-tend-to-have-a-higher-number-of-adults-with-a-bachelors-degree-or-higher.-also-those-counties-with-higher-poverty-rates-tend-to-have-a-greater-proportion-of-adults-with-less-than-a-high-school-education.-specifically-using-the-dirichlet-regression-it-was-helpful-looking-at-these-relationships-as-they-were-modeled-together-as-proportions-adding-to-100.-both-the-glm-and-lasso-models-had-similar-performances-with-the-test-rmse-of-around-7.114-and-7.11-showing-that-regularization-did-not-do-much-to-improve.-as-for-the-naive-bayes-model-it-had-a-71.38-test-accuracy-when-counties-were-put-into-above-median-and-at-or-below-median-bachelors-received.-this-shows-that-income-and-poverty-vary-by-county.-overall-both-household-income-and-poverty-rates-are-associated-with-educational-attainment-across-different-counties.-again-these-are-associations-not-causal-relationships-something-that-future-research-can-look-more-into-more-predictors." class="level1">
+<h1>To conclude our project results we looked at the relationship between household income, poverty rates, and educational attainment across 3,143 counties. The four methods we used were GLM, LASSO, Dirichlet regression, and Naive Bayes classification to show that there is an association with the different educational attainment one may receive. Those with a higher median income tend to have a higher number of adults with a bachelor’s degree or higher. Also, those counties with higher poverty rates tend to have a greater proportion of adults with less than a high school education. Specifically using the Dirichlet regression, it was helpful looking at these relationships as they were modeled together as proportions adding to 100%. Both the GLM and LASSO models had similar performances with the test RMSE of around 7.114 and 7.11 showing that regularization did not do much to improve. As for the Naive Bayes model, it had a 71.38% test accuracy when counties were put into above median and at or below median bachelor’s received. This shows that income and poverty vary by county. Overall, both household income and poverty rates are associated with educational attainment across different counties. Again, these are associations, not causal relationships something that future research can look more into, more predictors.</h1>
+</section>
 
 </main>
 <!-- /main column -->

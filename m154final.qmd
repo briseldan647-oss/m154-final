@@ -2,5 +2,472 @@
 title: "m154final"
 format: html
 ---
-
+```{r}
 library(tidyverse)
+library(janitor)
+
+education <- read.csv("~/Downloads/Education2023.csv")
+
+poverty <- read.csv("~/Downloads/Poverty2023.csv")
+
+
+dim(education)
+dim(poverty)
+
+
+names(education)
+names(poverty)
+
+
+head(education)
+head(poverty)
+```
+
+```{r}
+education |>
+  filter(grepl("high school|college",
+Attribute,
+               ignore.case = TRUE)) |>
+  distinct(Attribute) |>
+  as.data.frame()
+```
+
+
+```{r}
+poverty |>
+  distinct(Attribute) |>
+  filter(Attribute %in% c("PCTPOVALL_2023", "MEDHHINC_2023"))
+```
+
+
+```{r}
+poverty |>
+  filter(Attribute %in% c("PCTPOVALL_2023", "MEDHHINC_2023")) |>
+  head(10)
+```
+```{r}
+poverty_clean <- poverty |>
+  filter(
+    Attribute %in% c("PCTPOVALL_2023", "MEDHHINC_2023"),
+    FIPS_Code > 0,
+    FIPS_Code %% 1000 != 0
+  ) |>
+  mutate(FIPS_Code = sprintf("%05d", FIPS_Code)) |>
+  select(FIPS_Code, State = Stabr, County = Area_Name, Attribute, Value) |>
+  pivot_wider(names_from = Attribute, values_from = Value) |>
+  rename(
+    poverty_rate = PCTPOVALL_2023,
+    median_income = MEDHHINC_2023
+  )
+head(poverty_clean)
+```
+
+```{r}
+dim(poverty_clean)
+```
+
+
+```{r}
+summary(poverty_clean)
+```
+
+```{r}
+education_clean <- education |>
+  filter(
+    Attribute %in% c(
+      "Percent of adults who are not high school graduates, 2019-23",
+      "Percent of adults who are high school graduates (or equivalent), 2019-23",
+      "Percent of adults completing some college or associate degree, 2019-23",
+      "Percent of adults with a bachelor's degree or higher, 2019-23"
+    ),
+    FIPS.Code > 0,
+    FIPS.Code %% 1000 != 0
+  ) |>
+  mutate(FIPS.Code = sprintf("%05d", FIPS.Code)) |>
+  select(FIPS.Code, State, County = Area.name, Attribute, Value) |>
+  pivot_wider(names_from = Attribute, values_from = Value) |>
+  rename(
+    less_than_high_school = `Percent of adults who are not high school graduates, 2019-23`,
+    high_school = `Percent of adults who are high school graduates (or equivalent), 2019-23`,
+    some_college = `Percent of adults completing some college or associate degree, 2019-23`,
+    bachelors_or_higher = `Percent of adults with a bachelor's degree or higher, 2019-23`
+)
+head(education_clean)
+```
+
+```{r}
+dim(education_clean)
+```
+
+```{r}
+summary(education_clean)
+```
+```{r}
+combined_data <- education_clean |>
+  inner_join(poverty_clean, by = c("FIPS.Code" = "FIPS_Code"))
+```
+
+```{r}
+combined_data <- combined_data |>
+  select(
+    FIPS.Code,
+    State = State.x,
+    County = County.x,
+    less_than_high_school,
+    high_school,
+    some_college,
+    bachelors_or_higher,
+    poverty_rate,
+    median_income
+)
+```
+
+```{r}
+dim(combined_data)
+```
+
+```{r}
+head(combined_data)
+```
+```{r}
+colSums(is.na(combined_data))
+```
+
+```{r}
+sum(duplicated(combined_data$FIPS.Code))
+```
+
+```{r}
+combined_data <- combined_data |>
+  mutate(
+    education_total = less_than_high_school +
+      high_school +
+      some_college +
+      bachelors_or_higher
+  )
+summary(combined_data$education_total)
+```
+
+```{r}
+combined_data |>
+  filter(abs(education_total - 100) > 1) |>
+  select(County, State, education_total)
+```
+
+```{r}
+summary(combined_data |>
+  select(
+    median_income,
+    poverty_rate,
+    less_than_high_school,
+    high_school,
+    some_college,
+    bachelors_or_higher
+))
+```
+```{r}
+ggplot(combined_data, aes(x = median_income)) +
+  geom_histogram(bins = 30) +
+  labs(
+    title = "Distribution of Median Household Income Across Counties",
+    x = "Median Household Income ($)",
+    y = "Number of Counties"
+)
+```
+
+```{r}
+ggplot(combined_data, aes(x = poverty_rate)) +
+  geom_histogram(bins = 30) +
+  labs(
+    title = "Distribution of Poverty Rates Across Counties",
+    x = "Poverty Rate (%)",
+    y = "Number of Counties"
+)
+```
+
+```{r}
+ggplot(combined_data, aes(x = bachelors_or_higher)) +
+  geom_histogram(bins = 30) +
+  labs(
+    title = "Distribution of Bachelor's Degree Attainment Across Counties",
+    x = "Adults with a Bachelor's Degree or Higher (%)",
+    y = "Number of Counties"
+)
+```
+
+```{r}
+ggplot(combined_data, aes(x = median_income, y = bachelors_or_higher)) +
+  geom_point(alpha = 0.5) +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(
+    title = "Median Household Income and Bachelor's Degree Attainment",
+    x = "Median Household Income ($)",
+    y = "Adults with a Bachelor's Degree or Higher (%)"
+)
+```
+```{r}
+ggplot(combined_data, aes(x = poverty_rate, y = less_than_high_school)) +
+  geom_point(alpha = 0.5) +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(
+    title = "Poverty Rates and Educational Attainment",
+    x = "Poverty Rate (%)",
+    y = "Adults Without a High School Diploma (%)"
+)
+```
+
+```{r}
+round( cor(
+    combined_data |>
+      select(
+        median_income,
+        poverty_rate,
+        less_than_high_school,
+        bachelors_or_higher
+) ),
+3
+)
+```
+
+
+
+5.1 Generalized Linear Model (GLM)
+
+```{r}
+names(combined_data)
+```
+```{r}
+glm_model <- glm(
+  bachelors_or_higher ~ median_income + poverty_rate,
+  data = combined_data,
+  family = gaussian()
+)
+summary(glm_model)
+```
+# Looking at median household income, poverty rate, and the adults with a bachelor's degree or higher, we looked at the association of these three using a GLM. Both predictors are statistically significant at the 0.05 level where the median household income increase of $1000 is associated with an increase of about 0.496 percentage point in a bachelor's degree. As for poverty rate, when holding the median income constant, one percentage point increase is associated with an estimated 0.195 percentage point increase in a bachelor's degree. Keeping in mind these are associations and not describing causation. Next we check for multicollinearity.
+
+```{r}
+cor(combined_data$median_income,
+    combined_data$poverty_rate,
+    use = "complete.obs")
+library(car)
+vif(glm_model)
+par(mfrow = c(2, 2))
+plot(glm_model)
+par(mfrow = c(1, 1))
+```
+# Both median income and poverty rate had a VIF of about 2.40 which shows that multicollinearity is not too strong, but also again remembering this is county level data and associations, a limitation that can be further explored.
+
+5.2 LASSO Regression
+
+```{r}
+library(glmnet)
+set.seed(154)
+n <- nrow(combined_data)
+train_index <- sample(seq_len(n), size = floor(0.8 * n))
+train_data <- combined_data[train_index, ]
+test_data <- combined_data[-train_index, ]
+x_train <- as.matrix(
+  train_data[, c("median_income", "poverty_rate")]
+)
+y_train <- train_data$bachelors_or_higher
+x_test <- as.matrix(
+  test_data[, c("median_income", "poverty_rate")]
+)
+y_test <- test_data$bachelors_or_higher
+set.seed(154)
+lasso_cv <- cv.glmnet(
+  x_train,
+  y_train,
+  alpha = 1,
+  family = "gaussian"
+)
+lasso_cv$lambda.min
+plot(lasso_cv)
+coef(lasso_cv, s = "lambda.min")
+```
+# Looking again at median household income, poverty rate, and bachelor's degree, we used LASSO regression to further explore this relationship. The penalty parameter, through cross-validation was around 0.017 and both income and poverty rate had nonzero coefficients which means none were removed from the penalty. They stayed similar to what the GLM observed and it only through regularization reduced the coefficient estimates.
+
+```{r}
+glm_train <- glm(
+  bachelors_or_higher ~ median_income + poverty_rate,
+  data = train_data,
+  family = gaussian()
+)
+glm_predictions <- predict(
+  glm_train,
+  newdata = test_data
+)
+lasso_predictions <- predict(
+  lasso_cv,
+  newx = x_test,
+  s = "lambda.min"
+)
+glm_rmse <- sqrt(mean(
+  (y_test - glm_predictions)^2
+))
+lasso_rmse <- sqrt(mean(
+  (y_test - as.vector(lasso_predictions))^2
+))
+comparison <- data.frame(
+  Model = c("GLM", "LASSO"),
+  Test_RMSE = c(glm_rmse, lasso_rmse)
+)
+comparison
+```
+# Comparing both models, the GLM was a bit better because of a lower RMSE but overall both performed well.
+
+
+5.3 Dirichlet Regression
+
+```{r}
+colSums(
+  combined_data[, c(
+    "less_than_high_school",
+    "high_school",
+    "some_college",
+    "bachelors_or_higher"
+  )] == 0,
+  na.rm = TRUE
+)
+```
+```{r}
+zero_counties <- combined_data |>
+  filter(
+    less_than_high_school == 0 |
+    high_school == 0 |
+    some_college == 0 |
+    bachelors_or_higher == 0
+  ) |>
+  select(
+    State,
+    County,
+    less_than_high_school,
+    high_school,
+    some_college,
+    bachelors_or_higher
+  )
+zero_counties
+```
+```{r}
+education_composition <- combined_data |>
+  select(
+    less_than_high_school,
+    high_school,
+    some_college,
+    bachelors_or_higher
+  )
+education_proportions <- as.matrix(education_composition) / 100
+education_proportions[education_proportions == 0] <- 0.0001
+education_proportions <- education_proportions /
+  rowSums(education_proportions)
+apply(education_proportions, 2, min)
+summary(rowSums(education_proportions))
+```
+
+```{r}
+library(DirichletReg)
+education_comp <- DR_data(education_proportions)
+dirichlet_data <- data.frame(
+  education_comp = education_comp,
+  median_income_10k = combined_data$median_income / 10000,
+  poverty_rate = combined_data$poverty_rate
+)
+head(dirichlet_data)
+```
+```{r}
+length(education_comp)
+dim(education_proportions)
+nrow(combined_data)
+length(combined_data$median_income)
+length(combined_data$poverty_rate)
+```
+
+```{r}
+dirichlet_data <- combined_data |>
+  select(
+    less_than_high_school,
+    high_school,
+    some_college,
+    bachelors_or_higher,
+    median_income,
+    poverty_rate
+  )
+education_proportions <- as.matrix(
+  dirichlet_data[, 1:4]
+) / 100
+education_proportions[education_proportions == 0] <- 0.0001
+education_proportions <- education_proportions /
+  rowSums(education_proportions)
+education_comp <- DR_data(education_proportions)
+dirichlet_data$median_income_10k <-
+  dirichlet_data$median_income / 10000
+dirichlet_model <- DirichReg(
+  education_comp ~ median_income_10k + poverty_rate,
+  data = dirichlet_data
+)
+summary(dirichlet_model)
+```
+# The model shows how median household income and poverty rate are associated in relation to educational attainment across counties. Each of the four education categories are proportions that add up to 100%, or in other words using a Dirichlet regression. As the median income increases so does the education to bachelor's or higher, while higher poverty rates are associated with adults who receive less than a high school degree. Again these are all associations and not causations and the coefficients are also on a log scale, not a percentage point.
+
+5.4 Naive Bayes classification 
+
+# Changing the percentage to categorical percentage for educational attainment, we split them into two groups. One being above the training set median and the other at or below the median for the county's bachelors or higher percentage.
+
+
+```{r}
+education_median <- median(train_data$bachelors_or_higher)
+train_data$education_level <- ifelse(
+  train_data$bachelors_or_higher > education_median,
+  "Above median",
+  "At or below median"
+)
+test_data$education_level <- ifelse(
+  test_data$bachelors_or_higher > education_median,
+  "Above median",
+  "At or below median"
+)
+train_data$education_level <- as.factor(train_data$education_level)
+test_data$education_level <- as.factor(test_data$education_level)
+table(train_data$education_level)
+table(test_data$education_level)
+```
+
+```{r}
+library(e1071)
+set.seed(154)
+nb_model <- naiveBayes(
+  education_level ~ median_income + poverty_rate,
+  data = train_data
+)
+nb_model
+```
+# The model shows that counties in the above median group have a higher median income of 74003 than counties at or below the median group, 56860. The poverty rate for above median was less than at or below median, 11.95% with 17.07%. 
+
+```{r}
+nb_predictions <- predict(
+  nb_model,
+  newdata = test_data
+)
+table(
+  Predicted = nb_predictions,
+  Actual = test_data$education_level
+)
+```
+
+```{r}
+nb_accuracy <- mean(
+  nb_predictions == test_data$education_level
+)
+nb_accuracy
+```
+
+# The model was able to get an accuracy of about 71.38%, correctly identifying 229 counties with above median and 220 counties with at or below median. However, it did mis-classify 180 counties. This further supports our question that median income and poverty rate are useful for looking at counties by educational attainment, but also that it is not the only factor counting for differences in education. 
+# The models we tested provide enough evidence to show the household income and poverty rates are associated with educational attainment. With GLM and LASSO almost being the same, Dirichlet saw the distribution of education and Naive Bayes in groups. 
+
+Limitations and Conclusions
+
+# We first did an analysis using county level data that showed the relationships of income to education attainment. There is an association between higher incomes with higher education attainment, but it can not be said to be causation. It can not be concluded to the greater population as this is a small example. We then looked at median household income and poverty rate as predictors. Incorporating topics from class such as GLM and LASSO models we were able to conclude there is a linear relationship between the predictors and a bachelor's or higher. One limitation is the Naive Bayes as it assumes for predictors to be conditionally independent, yet median income and poverty rate were negatively correlated. This makes us concerned about whether independence is true. Again, our associations are patterns we noticed and not necessarily causal relationships as well as different results may appear with a different random split. 
+
+
+# To conclude our project results we looked at the relationship between household income, poverty rates, and educational attainment across 3,143 counties. The four methods we used were GLM, LASSO, Dirichlet regression, and Naive Bayes classification to show that there is an association with the different educational attainment one may receive. Those with a higher median income tend to have a higher number of adults with a bachelor's degree or higher. Also, those counties with higher poverty rates tend to have a greater proportion of adults with less than a high school education. Specifically using the Dirichlet regression, it was helpful looking at these relationships as they were modeled together as proportions adding to 100%. Both the GLM and LASSO models had similar performances with the test RMSE of around 7.114 and 7.11 showing that regularization did not do much to improve. As for the Naive Bayes model, it had a 71.38% test accuracy when counties were put into above median and at or below median bachelor's received. This shows that income and poverty vary by county. Overall, both household income and poverty rates are associated with educational attainment across different counties. Again, these are associations, not causal relationships something that future research can look more into, more predictors. 
