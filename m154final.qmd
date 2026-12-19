@@ -2,6 +2,14 @@
 title: "m154final"
 format: html
 ---
+#Research Question
+#How are household income and poverty rates associated with the distribution of educational attainment across U.S. counties?
+
+#1. Data Collection
+#For this project, we use county-level data from the USDA Economic Research Service. We combine two datasets: one containing educational attainment and another containing poverty rates and median household income.
+#The educational attainment dataset includes information about adults aged 25 and older, with data spanning several years. For our analysis, we focus on the 2019–2023 estimates. The poverty dataset provides county-level poverty rates and median household income for 2023.
+#We use these datasets to explore how socioeconomic characteristics, specifically household income and poverty rates, are associated with educational attainment across U.S. counties.
+
 ```{r}
 library(tidyverse)
 library(janitor)
@@ -10,7 +18,9 @@ education <- read.csv("~/Downloads/Education2023.csv")
 
 poverty <- read.csv("~/Downloads/Poverty2023.csv")
 
+```
 
+```{r}
 dim(education)
 dim(poverty)
 
@@ -22,7 +32,12 @@ names(poverty)
 head(education)
 head(poverty)
 ```
+#We first examine the dimensions and column names of each dataset to understand their structure.
 
+
+#2. Exploring the Data
+#Before cleaning the datasets, we examine the available relevant to our research question.
+#For educational attainment, we focus on the four categories that describe the highest level of education completed by adults aged 25 and older.
 ```{r}
 education |>
   filter(grepl("high school|college",
@@ -32,19 +47,25 @@ Attribute,
   as.data.frame()
 ```
 
-
+#For the poverty dataset, we identify the attributes containing the poverty rate and median household income.
 ```{r}
 poverty |>
   distinct(Attribute) |>
   filter(Attribute %in% c("PCTPOVALL_2023", "MEDHHINC_2023"))
 ```
 
-
+#We also examine some of the values in the poverty dataset.
 ```{r}
 poverty |>
   filter(Attribute %in% c("PCTPOVALL_2023", "MEDHHINC_2023")) |>
   head(10)
 ```
+
+
+#3. Data Cleaning
+#3.1 Household Income and Poverty
+#We begin by cleaning the poverty dataset. We keep only the 2023 poverty rate and median household income variables. We also remove records that do not represent individual counties, such as state-level and national totals.
+
 ```{r}
 poverty_clean <- poverty |>
   filter(
@@ -70,6 +91,15 @@ dim(poverty_clean)
 ```{r}
 summary(poverty_clean)
 ```
+
+
+#3.2 Educational Attainment
+#Next, we clean the educational attainment dataset. We focus on four categories for adults aged 25 and older from 2019–2023:
+#Adults who are not high school graduates.
+#Adults who are high school graduates or have an equivalent qualification. Adults who completed some college or an associate degree.
+#Adults who have a bachelor’s degree or higher.
+#We keep only these four categories and remove records that do not represent individual counties.
+
 
 ```{r}
 education_clean <- education |>
@@ -102,10 +132,18 @@ dim(education_clean)
 ```{r}
 summary(education_clean)
 ```
+
+
+#3.3 Combining the Datasets
+#We combine the cleaned datasets using county FIPS codes. These codes allow us to match counties across the two datasets.
+
+
 ```{r}
 combined_data <- education_clean |>
   inner_join(poverty_clean, by = c("FIPS.Code" = "FIPS_Code"))
 ```
+
+#After joining the datasets, we remove the duplicate state and county columns created during the merge.
 
 ```{r}
 combined_data <- combined_data |>
@@ -122,6 +160,8 @@ combined_data <- combined_data |>
 )
 ```
 
+
+#We examine the dimensions and first few rows of the combined dataset to confirm that the merge was successful.
 ```{r}
 dim(combined_data)
 ```
@@ -129,6 +169,8 @@ dim(combined_data)
 ```{r}
 head(combined_data)
 ```
+
+#The resulting dataset initially contains 3,143 counties and nine variables. We later create an additional variable to check the consistency of the educational attainment percentages.
 ```{r}
 colSums(is.na(combined_data))
 ```
@@ -136,6 +178,8 @@ colSums(is.na(combined_data))
 ```{r}
 sum(duplicated(combined_data$FIPS.Code))
 ```
+
+#Finally, we check whether the four educational attainment categories add up to approximately 100% for each county. Small differences may occur due to rounding.
 
 ```{r}
 combined_data <- combined_data |>
@@ -148,11 +192,20 @@ combined_data <- combined_data |>
 summary(combined_data$education_total)
 ```
 
+
+#We also identify counties where the total differs from 100% by more than one percentage point.
 ```{r}
 combined_data |>
   filter(abs(education_total - 100) > 1) |>
   select(County, State, education_total)
 ```
+
+
+#4. Exploratory Data Analysis
+#In this section, we explore the distributions of household income, poverty rates, and educational attainment across U.S. counties. We also examine relationships between these variables using summary statistics, visualizations, and correlation coeﬀicients.
+
+#4.1 Descriptive Statistics
+#We begin by examining summary statistics for the main variables in our analysis. This allows us to understand the typical values and variability of household income, poverty rates, and educational attainment across counties.
 
 ```{r}
 summary(combined_data |>
@@ -165,6 +218,13 @@ summary(combined_data |>
     bachelors_or_higher
 ))
 ```
+#The descriptive statistics provide an overview of household income, poverty rates, and educa- tional attainment across U.S. counties. The average median household income is approximately $65,562, compared to a median of $62,851. Similarly, the average poverty rate is 14.5%, while the median is 13.6%.
+#For educational attainment, the average percentage of adults with a bachelor’s degree or higher is 24.1%, compared to a median of 21.4%. In comparison, the average percentage of adults without a high school diploma is 11.2%, with a median of approximately 10.1%. For both educational attainment variables, the mean is higher than the median, suggesting that some counties have particularly high values that pull the averages upward. Because our analysis uses county-level data, each county contributes equally to these summary statistics, regardless of its population size.
+
+
+
+#4.2 Distributions of the Variables
+#We use histograms to examine the distributions of median household income, poverty rates, and educational attainment across counties. These visualizations help us identify the spread of the variables and whether their distributions are symmetric or skewed.
 ```{r}
 ggplot(combined_data, aes(x = median_income)) +
   geom_histogram(bins = 30) +
@@ -174,6 +234,9 @@ ggplot(combined_data, aes(x = median_income)) +
     y = "Number of Counties"
 )
 ```
+#The distribution of median household income across counties appears to be right-skewed. The median household income is $62,851, while the mean is $65,562. Most counties have median household incomes between approximately $54,616 and $73,074. However, a smaller number of counties have substantially higher incomes, with the maximum reaching $173,655. These higher values contribute to the difference between the mean and median.
+
+
 
 ```{r}
 ggplot(combined_data, aes(x = poverty_rate)) +
@@ -184,6 +247,10 @@ ggplot(combined_data, aes(x = poverty_rate)) +
     y = "Number of Counties"
 )
 ```
+#Similarly, the distribution of poverty rates appears to be right-skewed. The median poverty rate is 13.6%, compared to a mean of approximately 14.5%. Most counties have poverty rates between 10.6% and 17.4%, while a smaller number have considerably higher rates. The maxi- mum poverty rate is 49.6%, suggesting that poverty levels vary substantially across counties.
+
+
+
 
 ```{r}
 ggplot(combined_data, aes(x = bachelors_or_higher)) +
@@ -194,7 +261,11 @@ ggplot(combined_data, aes(x = bachelors_or_higher)) +
     y = "Number of Counties"
 )
 ```
+#The distribution of bachelor’s degree attainment across counties is right-skewed. Most counties have approximately 10% to 35% of adults with a bachelor’s degree or higher, with the highest concentration appearing around 15% to 25%. However, a smaller number of counties have substantially higher percentages, with some exceeding 50%. This suggests that bachelor’s degree attainment varies across U.S. counties, with relatively few counties having particularly high levels of educational attainment.
 
+
+#4.3 Relationships Between Socioeconomic Characteristics and Educational Attainment
+#We use scatterplots to explore how median household income and poverty rates are associated with educational attainment. In particular, we examine the relationship between median household income and the percentage of adults with a bachelor’s degree or higher. We also examine the relationship between poverty rates and the percentage of adults without a high school diploma.
 ```{r}
 ggplot(combined_data, aes(x = median_income, y = bachelors_or_higher)) +
   geom_point(alpha = 0.5) +
@@ -216,6 +287,8 @@ ggplot(combined_data, aes(x = poverty_rate, y = less_than_high_school)) +
 )
 ```
 
+
+#To further examine the relationships between socioeconomic characteristics and educational attainment, we calculate the correlation coeﬀicients between the main variables.
 ```{r}
 round( cor(
     combined_data |>
@@ -228,10 +301,13 @@ round( cor(
 3
 )
 ```
+#The results show a strong positive association between median household income and bachelor’s degree attainment (r = 0.725). This suggests that counties with higher median household incomes tend to have higher percentages of adults with a bachelor’s degree or higher. In comparison, median household income has a moderate negative association with the percentage of adults without a high school diploma (r = -0.493).
+#Poverty rates also show associations with educational attainment. There is a positive asso- ciation between poverty rates and the percentage of adults without a high school diploma (r = 0.629), while the association between poverty rates and bachelor’s degree attainment is negative (r = -0.509). Additionally, median household income and poverty rates have a strong negative association (r = -0.763).
+#Overall, these results suggest that counties with higher household incomes and lower poverty rates tend to have higher levels of educational attainment. However, these correlations describe associations between counties and do not establish causation.
 
 
-
-5.1 Generalized Linear Model (GLM)
+#5. Statistical Methods
+#5.1 Generalized Linear Model (GLM)
 
 ```{r}
 names(combined_data)
@@ -258,7 +334,7 @@ par(mfrow = c(1, 1))
 ```
 # Both median income and poverty rate had a VIF of about 2.40 which shows that multicollinearity is not too strong, but also again remembering this is county level data and associations, a limitation that can be further explored.
 
-5.2 LASSO Regression
+#5.2 LASSO Regression
 
 ```{r}
 library(glmnet)
@@ -318,7 +394,7 @@ comparison
 # Comparing both models, the GLM was a bit better because of a lower RMSE but overall both performed well.
 
 
-5.3 Dirichlet Regression
+#5.3 Dirichlet Regression
 
 ```{r}
 colSums(
@@ -410,7 +486,7 @@ summary(dirichlet_model)
 ```
 # The model shows how median household income and poverty rate are associated in relation to educational attainment across counties. Each of the four education categories are proportions that add up to 100%, or in other words using a Dirichlet regression. As the median income increases so does the education to bachelor's or higher, while higher poverty rates are associated with adults who receive less than a high school degree. Again these are all associations and not causations and the coefficients are also on a log scale, not a percentage point.
 
-5.4 Naive Bayes classification 
+#5.4 Naive Bayes classification 
 
 # Changing the percentage to categorical percentage for educational attainment, we split them into two groups. One being above the training set median and the other at or below the median for the county's bachelors or higher percentage.
 
@@ -465,7 +541,7 @@ nb_accuracy
 # The model was able to get an accuracy of about 71.38%, correctly identifying 229 counties with above median and 220 counties with at or below median. However, it did mis-classify 180 counties. This further supports our question that median income and poverty rate are useful for looking at counties by educational attainment, but also that it is not the only factor counting for differences in education. 
 # The models we tested provide enough evidence to show the household income and poverty rates are associated with educational attainment. With GLM and LASSO almost being the same, Dirichlet saw the distribution of education and Naive Bayes in groups. 
 
-Limitations and Conclusions
+#Limitations and Conclusions
 
 # We first did an analysis using county level data that showed the relationships of income to education attainment. There is an association between higher incomes with higher education attainment, but it can not be said to be causation. It can not be concluded to the greater population as this is a small example. We then looked at median household income and poverty rate as predictors. Incorporating topics from class such as GLM and LASSO models we were able to conclude there is a linear relationship between the predictors and a bachelor's or higher. One limitation is the Naive Bayes as it assumes for predictors to be conditionally independent, yet median income and poverty rate were negatively correlated. This makes us concerned about whether independence is true. Again, our associations are patterns we noticed and not necessarily causal relationships as well as different results may appear with a different random split. 
 
